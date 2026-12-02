@@ -1371,6 +1371,7 @@ footer {
         </div>
        </div>
        <div class="resource-links">
+        <a href="https://github.com/Tessa-me/Sensorium" rel="noopener noreferrer" target="_blank">View GitHub repository &nearrow;</a>
         <a href="https://www.youtube.com/watch?v=gSvzIYVQO9w&amp;list=PLK0jpMYIBd6BNDwi2wEskkJuXh_7wq3q6&amp;index=13" rel="noopener noreferrer" target="_blank">
          Watch demo &nearrow;
         </a>
@@ -1586,63 +1587,76 @@ footer {
         </a>
        </div>
       </article>
-      <!-- EDIT: PROJECT 04. Replace illustration with actual MATLAB plots or a motor animation screenshot. -->
-      <!-- EDIT PROJECT 04: Buck Converter & DC Motor Control — description, awards and resource links below -->
+      <!-- EDIT PROJECT 04: Buck Converter Feedback Control — description and resource links below -->
       <article class="project reveal">
        <div class="project-art">
-        <svg aria-label="Motor speed response plot illustration" role="img" viewbox="0 0 500 320">
-         <rect fill="#e9eee8" height="320" width="500">
-         </rect>
-         <path d="M70 45V260H455" fill="none" stroke="#688777" stroke-width="2">
-         </path>
-         <path d="M70 112H455" stroke="#9eb8a8" stroke-dasharray="5 6" stroke-width="1">
-         </path>
-         <path d="M70 260C110 255 130 145 160 90S208 108 236 113S290 110 330 112H455" fill="none" stroke="#3d6e5c" stroke-width="3">
-         </path>
-         <path d="M70 260C120 250 150 175 200 135S285 115 350 112H455" fill="none" stroke="#9cae86" stroke-width="3">
-         </path>
-         <g fill="#577366" font-family="Arial" font-size="12">
-          <text x="72" y="35">
-           Speed
-          </text>
-          <text x="400" y="280">
-           Time
-          </text>
-          <text x="375" y="95">
-           Reference
-          </text>
+        <svg aria-label="Conceptual feedback control and state estimation diagram" role="img" viewBox="0 0 500 320">
+         <rect width="500" height="320" fill="#e5ebe5"/>
+         <defs>
+          <pattern id="buck-grid" width="45" height="45" patternUnits="userSpaceOnUse">
+           <path d="M45 0H0V45" fill="none" stroke="#cbd8ce" stroke-width="0.65"/>
+          </pattern>
+          <marker id="buck-arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="userSpaceOnUse">
+           <path d="M0 0L7 3.5L0 7Z" fill="#52786a"/>
+          </marker>
+         </defs>
+         <rect width="500" height="320" fill="url(#buck-grid)"/>
+         <g stroke="#52786a" stroke-width="2" fill="none" stroke-linejoin="round">
+          <path d="M32 95H120" marker-end="url(#buck-arrow)"/>
+          <path d="M220 95H270" marker-end="url(#buck-arrow)"/>
+          <path d="M370 95H465" marker-end="url(#buck-arrow)"/>
+          <path d="M435 95V210H310" marker-end="url(#buck-arrow)"/>
+          <path d="M190 210H85V119H120" marker-end="url(#buck-arrow)"/>
+          <path d="M245 95V179" stroke-dasharray="5 5" marker-end="url(#buck-arrow)"/>
+          <rect x="120" y="64" width="100" height="72" rx="3" fill="#cfded3"/>
+          <rect x="270" y="64" width="100" height="62" rx="3" fill="#cfded3"/>
+          <rect x="190" y="180" width="120" height="60" rx="3" fill="#d5e1d7"/>
+         </g>
+         <g fill="#365e51" font-family="Arial,sans-serif" font-size="13" text-anchor="middle">
+          <text x="170" y="95">Feedback</text>
+          <text x="170" y="112">controller</text>
+          <text x="320" y="91">Buck</text>
+          <text x="320" y="108">converter</text>
+          <text x="250" y="205">State</text>
+          <text x="250" y="222">estimation</text>
+          <text x="53" y="82">Vref</text>
+          <text x="417" y="82">Vout</text>
+          <text x="245" y="82">d</text>
+          <text x="129" y="199" font-size="11">Estimated states</text>
+          <text x="250" y="151" font-size="10" text-anchor="start">Known input*</text>
+          <text x="250" y="165" font-size="10" text-anchor="start">*with Vin</text>
          </g>
         </svg>
         <div class="corner">
-         Dynamics / Feedback control
+         Feedback control / State estimation
         </div>
        </div>
        <div>
         <div class="project-index">
-         PROJECT 04 &middot; ONGOING
+         PROJECT 04 &middot; NOVEMBER 2026
         </div>
         <h3>
-         Buck Converter &amp;
-         <br/>
-         DC Motor Control
+         Buck Converter<br/>Feedback Control
         </h3>
         <p>
-         Modeling a buck-converter-fed DC motor and comparing PI and LQR speed control approaches in MATLAB. Exploring state-space models, transient response, and the effects of disturbances.
+         Developed a state-space model of a DC-DC buck converter and compared five feedback control strategies to regulate output voltage under input disturbances and measurement noise using MATLAB.
         </p>
         <div class="tags">
-         <span>
-          MATLAB
-         </span>
-         <span>
-          PI / LQR
-         </span>
-         <span>
-          State-space
-         </span>
-         <span>
-          Power electronics
-         </span>
+         <span>MATLAB</span>
+         <span>State-space</span>
+         <span>PI</span>
+         <span>Pole Placement</span>
+         <span>LQR</span>
+         <span>Luenberger Observer</span>
+         <span>Kalman Filter</span>
+         <span>LQG</span>
         </div>
+        <div class="achievement-line">
+         <b>Simulation results:</b> LQG achieved effective voltage regulation and state estimation without direct measurement of inductor current. These results are specific to the selected tuning parameters and application conditions.
+        </div>
+       </div>
+       <div class="resource-links">
+        <a href="https://github.com/Tessa-me/buck-converter-feedback-control" rel="noopener noreferrer" target="_blank">View GitHub repository &nearrow;</a>
        </div>
       </article>
       <!-- EDIT: Add real screenshots and links for these two additional projects if you want to feature them more prominently. -->
